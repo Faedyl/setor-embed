@@ -1,5 +1,5 @@
 {
-  "name": "@setor/embed",
+  "name": "@setor-id/embed",
   "version": "0.1.0",
   "description": "Zero-dependency Web Component and JS SDK for embedding Setor.id file-collection portals on any website or WordPress/WooCommerce store.",
   "license": "MIT",
@@ -32,7 +32,10 @@
   ],
   "repository": {
     "type": "git",
-    "url": "https://github.com/Faedyl/setor-embed.git"
+    "url": "git+https://github.com/Faedyl/setor-embed.git"
+  },
+  "publishConfig": {
+    "access": "public"
   },
   "homepage": "https://setor.id",
   "bugs": {

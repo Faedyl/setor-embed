@@ -1,4 +1,4 @@
-# `@setor/embed`
+# `@setor-id/embed`
 
 Zero-dependency Web Component and JavaScript SDK for embedding [Setor.id](https://setor.id) client file-collection portals on any website, landing page, or WordPress/WooCommerce store.
 
@@ -20,7 +20,7 @@ Real-world integration example on a digital printing & packaging order confirmat
 ## Quickstart (CDN, zero build)
 
 ```html
-<script type="module" src="https://cdn.jsdelivr.net/npm/@setor/embed@latest"></script>
+<script type="module" src="https://cdn.jsdelivr.net/npm/@setor-id/embed@latest"></script>
 
 <setor-portal
   workspace="nusa-kreatif"
@@ -34,17 +34,17 @@ Real-world integration example on a digital printing & packaging order confirmat
 Or use the classic global script:
 
 ```html
-<script src="https://cdn.jsdelivr.net/npm/@setor/embed@latest/dist/index.global.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@setor-id/embed@latest/dist/index.global.js"></script>
 ```
 
 ## Install via npm
 
 ```bash
-npm install @setor/embed
+npm install @setor-id/embed
 ```
 
 ```ts
-import SetorEmbed from '@setor/embed';
+import SetorEmbed from '@setor-id/embed';
 
 const handle = SetorEmbed.open({
   workspace: 'nusa-kreatif',
@@ -99,7 +99,7 @@ handle.close();
 ## Inline Mount API
 
 ```ts
-import { mount } from '@setor/embed';
+import { mount } from '@setor-id/embed';
 
 const instance = mount('#upload-container', {
   workspace: 'nusa-kreatif',
