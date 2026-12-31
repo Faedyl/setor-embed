@@ -1,0 +1,50 @@
+{
+  "name": "@setor/embed",
+  "version": "0.1.0",
+  "description": "Zero-dependency Web Component and JS SDK for embedding Setor.id file-collection portals on any website or WordPress/WooCommerce store.",
+  "license": "MIT",
+  "type": "module",
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "unpkg": "./dist/index.global.js",
+  "jsdelivr": "./dist/index.global.js",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "keywords": [
+    "setor",
+    "setor-id",
+    "embed",
+    "web-component",
+    "file-upload",
+    "client-portal",
+    "woocommerce",
+    "wordpress"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Faedyl/setor-embed.git"
+  },
+  "homepage": "https://setor.id",
+  "bugs": {
+    "url": "https://github.com/Faedyl/setor-embed/issues"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "build": "node scripts/build.mjs",
+    "test": "node --test tests/*.test.mjs"
+  },
+  "devDependencies": {
+    "esbuild": "^0.25.0",
+    "typescript": "^5.8.3"
+  }
+}

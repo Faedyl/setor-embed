@@ -1,0 +1,312 @@
+<!doctype html>
+<html lang="id">
+<head>
+	<meta charset="utf-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1" />
+	<title>Setor.id Embed — Interactive Builder &amp; Demo</title>
+	<style>
+		:root {
+			--bg: #f6f7f6;
+			--surface: #ffffff;
+			--ink: #141715;
+			--muted: #535855;
+			--rule: #d5d8d5;
+			--accent: #1f4e5f;
+		}
+		* { box-sizing: border-box; }
+		body {
+			margin: 0;
+			font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+			background: var(--bg);
+			color: var(--ink);
+			line-height: 1.5;
+		}
+		header {
+			background: var(--surface);
+			border-bottom: 1px solid var(--rule);
+			padding: 18px 24px;
+		}
+		header h1 {
+			margin: 0;
+			font-size: 20px;
+			letter-spacing: -0.02em;
+		}
+		header p {
+			margin: 4px 0 0;
+			color: var(--muted);
+			font-size: 14px;
+		}
+		main {
+			max-width: 1120px;
+			margin: 24px auto;
+			padding: 0 20px 48px;
+			display: grid;
+			grid-template-columns: 340px 1fr;
+			gap: 20px;
+		}
+		@media (max-width: 860px) {
+			main { grid-template-columns: 1fr; }
+		}
+		.card {
+			background: var(--surface);
+			border: 1px solid var(--rule);
+			border-radius: 10px;
+			padding: 18px;
+			min-width: 0;
+		}
+		.card h2 {
+			margin: 0 0 14px;
+			font-size: 15px;
+		}
+		.field {
+			margin-bottom: 12px;
+		}
+		label {
+			display: block;
+			font-size: 12.5px;
+			font-weight: 600;
+			margin-bottom: 4px;
+			color: var(--ink);
+		}
+		input, select {
+			width: 100%;
+			padding: 8px 10px;
+			border-radius: 6px;
+			border: 1px solid #bfc4c0;
+			font-size: 14px;
+			font-family: inherit;
+		}
+		.row-2 {
+			display: grid;
+			grid-template-columns: 1fr 1fr;
+			gap: 10px;
+		}
+		.preview-stage {
+			min-height: 180px;
+			border: 1px dashed #b9bfbb;
+			border-radius: 8px;
+			padding: 24px;
+			background: #fbfcfb;
+			display: flex;
+			align-items: center;
+			justify-content: center;
+		}
+		.preview-stage--inline {
+			display: block;
+			padding: 12px;
+		}
+		pre {
+			margin: 12px 0 0;
+			padding: 12px;
+			border-radius: 8px;
+			background: #141715;
+			color: #eef2ef;
+			font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+			font-size: 12.5px;
+			overflow-x: auto;
+		}
+		.actions {
+			display: flex;
+			align-items: center;
+			gap: 8px;
+			margin-top: 10px;
+		}
+		button.copy {
+			padding: 8px 14px;
+			border-radius: 6px;
+			border: 1px solid var(--accent);
+			background: var(--accent);
+			color: #fff;
+			font-weight: 600;
+			font-size: 13px;
+			cursor: pointer;
+		}
+		.log {
+			margin-top: 12px;
+			max-height: 180px;
+			overflow-y: auto;
+			border: 1px solid var(--rule);
+			border-radius: 8px;
+			background: #fafbfa;
+			padding: 10px;
+			font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+			font-size: 12px;
+		}
+		.log-empty { color: var(--muted); }
+		.log-item {
+			padding: 4px 0;
+			border-bottom: 1px solid #eceeea;
+			overflow-wrap: anywhere;
+		}
+		.log-item:last-child { border-bottom: 0; }
+		.stack { display: flex; flex-direction: column; gap: 20px; min-width: 0; }
+	</style>
+</head>
+<body>
+	<header>
+		<h1>@setor/embed — Interactive Builder</h1>
+		<p>Configure your Setor.id portal embed, test live events, and copy the snippet for any website.</p>
+	</header>
+
+	<main>
+		<section class="card">
+			<h2>Configuration</h2>
+			<div class="field">
+				<label for="baseUrl">Base URL</label>
+				<select id="baseUrl">
+					<option value="https://setor.id">https://setor.id (Production)</option>
+					<option value="http://localhost:5173">http://localhost:5173 (Local Dev)</option>
+				</select>
+			</div>
+			<div class="field">
+				<label for="workspace">Workspace Slug</label>
+				<input id="workspace" type="text" value="nusa-kreatif" />
+			</div>
+			<div class="field">
+				<label for="request">Request / Intake Slug</label>
+				<input id="request" type="text" value="materi-kampanye-ramadan" />
+			</div>
+			<div class="row-2">
+				<div class="field">
+					<label for="mode">Mode</label>
+					<select id="mode">
+						<option value="modal">modal</option>
+						<option value="drawer">drawer</option>
+						<option value="inline">inline</option>
+						<option value="popup">popup</option>
+					</select>
+				</div>
+				<div class="field">
+					<label for="variant">Variant</label>
+					<select id="variant">
+						<option value="solid">solid</option>
+						<option value="outline">outline</option>
+					</select>
+				</div>
+			</div>
+			<div class="row-2">
+				<div class="field">
+					<label for="label">Button Label</label>
+					<input id="label" type="text" value="Setor Berkas" />
+				</div>
+				<div class="field">
+					<label for="accent">Accent</label>
+					<input id="accent" type="color" value="#1f4e5f" style="height: 36px; padding: 2px;" />
+				</div>
+			</div>
+			<div class="row-2">
+				<div class="field">
+					<label for="prefillName">Prefill Name</label>
+					<input id="prefillName" type="text" placeholder="Budi Santoso" />
+				</div>
+				<div class="field">
+					<label for="prefillPhone">Prefill Phone</label>
+					<input id="prefillPhone" type="text" placeholder="08123456789" />
+				</div>
+			</div>
+		</section>
+
+		<div class="stack">
+			<section class="card">
+				<h2>Live Preview</h2>
+				<div id="previewStage" class="preview-stage"></div>
+				<div class="log" id="eventLog" aria-live="polite">
+					<div class="log-empty">Events (setor-ready, setor-join, setor-upload, setor-complete, setor-close) will appear here.</div>
+				</div>
+			</section>
+
+			<section class="card">
+				<h2>HTML Snippet</h2>
+				<pre><code id="snippet"></code></pre>
+				<div class="actions">
+					<button type="button" class="copy" id="copyBtn">Copy Snippet</button>
+					<span id="copyMsg" style="font-size: 13px; color: var(--muted);"></span>
+				</div>
+			</section>
+		</div>
+	</main>
+
+	<script src="../dist/index.global.js"></script>
+	<script>
+		const ids = ['baseUrl', 'workspace', 'request', 'mode', 'variant', 'label', 'accent', 'prefillName', 'prefillPhone'];
+		const els = Object.fromEntries(ids.map((id) => [id, document.getElementById(id)]));
+		const stage = document.getElementById('previewStage');
+		const snippetEl = document.getElementById('snippet');
+		const eventLog = document.getElementById('eventLog');
+		const copyBtn = document.getElementById('copyBtn');
+		const copyMsg = document.getElementById('copyMsg');
+
+		function logEvent(name, detail) {
+			const empty = eventLog.querySelector('.log-empty');
+			if (empty) empty.remove();
+			const row = document.createElement('div');
+			row.className = 'log-item';
+			row.textContent = `[${new Date().toLocaleTimeString()}] ${name} ${JSON.stringify(detail ?? {})}`;
+			eventLog.prepend(row);
+		}
+
+		function esc(value) {
+			return String(value).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+		}
+
+		function render() {
+			const cfg = Object.fromEntries(ids.map((id) => [id, els[id].value.trim()]));
+			const el = document.createElement('setor-portal');
+			el.setAttribute('workspace', cfg.workspace || 'nusa-kreatif');
+			el.setAttribute('request', cfg.request || 'materi-kampanye-ramadan');
+			el.setAttribute('mode', cfg.mode);
+			el.setAttribute('accent', cfg.accent);
+			if (cfg.baseUrl) el.setAttribute('base-url', cfg.baseUrl);
+			if (cfg.mode !== 'inline') {
+				el.setAttribute('label', cfg.label || 'Setor Berkas');
+				el.setAttribute('variant', cfg.variant);
+			}
+			if (cfg.prefillName) el.setAttribute('prefill-name', cfg.prefillName);
+			if (cfg.prefillPhone) el.setAttribute('prefill-phone', cfg.prefillPhone);
+
+			for (const evtName of ['setor-ready', 'setor-join', 'setor-upload', 'setor-complete', 'setor-close']) {
+				el.addEventListener(evtName, (e) => logEvent(evtName, e.detail));
+			}
+
+			stage.className = `preview-stage${cfg.mode === 'inline' ? ' preview-stage--inline' : ''}`;
+			stage.replaceChildren(el);
+
+			const attrs = [
+				`workspace="${esc(cfg.workspace || 'nusa-kreatif')}"`,
+				`request="${esc(cfg.request || 'materi-kampanye-ramadan')}"`,
+				`mode="${esc(cfg.mode)}"`
+			];
+			if (cfg.baseUrl && cfg.baseUrl !== 'https://setor.id') attrs.push(`base-url="${esc(cfg.baseUrl)}"`);
+			if (cfg.mode !== 'inline') {
+				attrs.push(`label="${esc(cfg.label || 'Setor Berkas')}"`);
+				if (cfg.variant !== 'solid') attrs.push(`variant="${esc(cfg.variant)}"`);
+			}
+			if (cfg.accent) attrs.push(`accent="${esc(cfg.accent)}"`);
+			if (cfg.prefillName) attrs.push(`prefill-name="${esc(cfg.prefillName)}"`);
+			if (cfg.prefillPhone) attrs.push(`prefill-phone="${esc(cfg.prefillPhone)}"`);
+
+			snippetEl.textContent = [
+				'<script type="module" src="https://cdn.jsdelivr.net/npm/@setor/embed@latest"><\/script>',
+				`<setor-portal\n  ${attrs.join('\n  ')}\n></setor-portal>`
+			].join('\n');
+		}
+
+		for (const id of ids) {
+			els[id].addEventListener('input', render);
+			els[id].addEventListener('change', render);
+		}
+
+		copyBtn.addEventListener('click', async () => {
+			try {
+				await navigator.clipboard.writeText(snippetEl.textContent);
+				copyMsg.textContent = 'Copied!';
+			} catch {
+				copyMsg.textContent = 'Select the code block and press Ctrl/Cmd+C.';
+			}
+			setTimeout(() => (copyMsg.textContent = ''), 1800);
+		});
+
+		render();
+	</script>
+</body>
+</html>
