@@ -115,23 +115,17 @@ test('dist build artifacts exist and are non-empty', () => {
 	}
 });
 
-test('wordpress plugin bundles local setor-embed.js instead of CDN', () => {
+test('wordpress plugin loads current package version from jsDelivr CDN', () => {
 	const wpBundlePath = resolve(root, 'packages/wordpress/setor-embed/assets/setor-embed.js');
 	const wpPhpPath = resolve(root, 'packages/wordpress/setor-embed/setor-embed.php');
-	const distGlobalPath = resolve(root, 'dist/index.global.js');
+	const pkg = JSON.parse(readFileSync(resolve(root, 'package.json'), 'utf8'));
+	const expectedCdnUrl = `https://cdn.jsdelivr.net/npm/${pkg.name}@${pkg.version}/dist/index.global.js`;
 
-	assert.equal(existsSync(wpBundlePath), true, 'Missing bundled WordPress asset');
-	const wpBundle = readFileSync(wpBundlePath, 'utf8');
-	const distGlobalStripped = readFileSync(distGlobalPath, 'utf8').replace(
-		/\r?\n\/\/# sourceMappingURL=[^\r\n]*\s*$/,
-		'\n'
-	);
-
-	assert.ok(wpBundle.length > 0, 'Empty bundled WordPress asset');
-	assert.equal(wpBundle.includes('sourceMappingURL'), false, 'WordPress bundle must not reference missing sourcemap');
-	assert.equal(wpBundle, distGlobalStripped, 'WordPress bundle should match dist/index.global.js');
+	assert.equal(existsSync(wpBundlePath), false, 'Bundled WordPress asset should be removed');
 
 	const wpPhp = readFileSync(wpPhpPath, 'utf8');
-	assert.equal(wpPhp.includes('cdn.jsdelivr.net'), false, 'Plugin must not hotlink jsDelivr CDN');
-	assert.ok(wpPhp.includes("plugins_url( 'assets/setor-embed.js', __FILE__ )"), 'Plugin should load bundled asset via plugins_url');
+	assert.ok(
+		wpPhp.includes(`define( 'SETOR_EMBED_CDN_URL', '${expectedCdnUrl}' );`),
+		`Plugin should define SETOR_EMBED_CDN_URL as ${expectedCdnUrl}`
+	);
 });

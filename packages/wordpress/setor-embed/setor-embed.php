@@ -16,6 +16,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 define( 'SETOR_EMBED_VERSION', '0.1.0' );
+define( 'SETOR_EMBED_CDN_URL', 'https://cdn.jsdelivr.net/npm/@setor-id/embed@0.1.0/dist/index.global.js' );
 
 /**
  * Default plugin settings.
@@ -51,7 +52,7 @@ function setor_embed_get_options(): array {
 function setor_embed_register_script(): void {
 	$script_url = apply_filters(
 		'setor_embed_script_url',
-		plugins_url( 'assets/setor-embed.js', __FILE__ )
+		SETOR_EMBED_CDN_URL
 	);
 
 	wp_register_script(
