@@ -6,14 +6,16 @@ Files uploaded through an embedded portal stay uncompressed and sync automatical
 
 ## UI Preview
 
-### Modal mode
-![Setor.id Embed modal preview](./docs/screenshots/modal-preview.png)
+Real-world integration example on a digital printing & packaging order confirmation page (**Karya Cetak Nusantara**):
 
-### Drawer mode
-![Setor.id Embed drawer preview](./docs/screenshots/drawer-preview.png)
+### Modal mode on an order confirmation page
+![Setor.id Embed modal preview on printing store order page](./docs/screenshots/modal-preview.png)
 
-### Inline mode & Interactive Builder (`demo/index.html`)
-![Setor.id Embed inline builder preview](./docs/screenshots/builder-inline.png)
+### Drawer mode sliding over the order page
+![Setor.id Embed drawer preview on printing store order page](./docs/screenshots/drawer-preview.png)
+
+### Inline portal embedded directly inside the order page
+![Setor.id Embed inline portal on printing store order page](./docs/screenshots/inline-preview.png)
 
 ## Quickstart (CDN, zero build)
 
@@ -122,9 +124,15 @@ The WordPress plugin lives in [`packages/wordpress/setor-embed`](./packages/word
    ```
 4. Optional: enable the WooCommerce integration to automatically render a prefilled upload button on **Order Received** and **My Account → Orders**.
 
-## Interactive Builder & Demo
+## Live Storefront Demo
 
-Run `npm run build` and open [`demo/index.html`](./demo/index.html) in a browser to test modes, prefill values, live events, and copy HTML snippets.
+Run `npm run build` and open [`demo/index.html`](./demo/index.html) to explore a realistic digital printing & packaging order confirmation page (**Karya Cetak Nusantara**) using `<setor-portal>` in `modal`, `drawer`, and `inline` modes—plus live `setor-upload` / `setor-complete` listeners that update the order's file status badge.
+
+For local testing against a local Setor.id instance, pass optional query parameters:
+
+```text
+demo/index.html?baseUrl=http://localhost:5173&workspace=nusa-kreatif&request=rebrand-2026
+```
 
 ## Security & Privacy
 
